@@ -351,6 +351,188 @@
   }
 }
 
+/* Technical Skills Section */
+
+#skills {
+  max-width: 1250px;
+  padding: 80px 6%;
+}
+
+#skills h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: #38bdf8;
+}
+
+.skills-description {
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 750px;
+  margin-bottom: 35px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.skill-category {
+  background: linear-gradient(
+    145deg,
+    #111c30,
+    #0f192b
+  );
+  border: 1px solid #263750;
+  border-radius: 13px;
+  padding: 25px 22px;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  min-width: 0;
+}
+
+.skill-category:hover {
+  transform: translateY(-7px);
+  border-color: #38bdf8;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+}
+
+.skill-category h3 {
+  color: #e2e8f0;
+  font-size: 17px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tags span {
+  display: inline-block;
+  padding: 8px 11px;
+
+  background: #17263c;
+  border: 1px solid #334155;
+  border-radius: 6px;
+
+  color: #bae6fd;
+  font-size: 13px;
+  line-height: 1.4;
+
+  transition: all 0.25s ease;
+}
+
+.skill-tags span:hover {
+  background: #075985;
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.learning-card {
+  border-color: #3b4c68;
+}
+
+.learning-card h3 {
+  color: #7dd3fc;
+}
+
+.learning-note {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #skills {
+    padding: 60px 6%;
+  }
+
+  #skills h2 {
+    font-size: 29px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .skill-category {
+    padding: 22px 18px;
+  }
+
+  .skill-category h3 {
+    font-size: 16px;
+  }
+
+  .skill-tags span {
+    font-size: 12px;
+  }
+}
+
+/* Skills Scroll Reveal */
+
+.skill-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.skill-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.skill-reveal:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.skill-reveal:nth-child(4) {
+  transition-delay: 0.1s;
+}
+
+.skill-reveal:nth-child(5) {
+  transition-delay: 0.2s;
+}
+
+.skill-reveal:nth-child(6) {
+  transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
   </style>
 </head>
 
@@ -482,23 +664,115 @@
   </div>
 </section>
 
-  <section id="skills">
-    <h2>Technical Skills</h2>
-    <div class="skills">
-      <div class="skill">MikroTik RouterOS</div>
-      <div class="skill">BGP</div>
-      <div class="skill">OSPF</div>
-      <div class="skill">VLAN</div>
-      <div class="skill">PPPoE</div>
-      <div class="skill">NAT & Firewall</div>
-      <div class="skill">Juniper Junos</div>
-      <div class="skill">Cisco Networking</div>
-      <div class="skill">GPON / EPON OLT</div>
-      <div class="skill">Network Troubleshooting</div>
-      <div class="skill">ISP Operations</div>
-      <div class="skill">MPLS / VRF Learning</div>
+  
+<section id="skills">
+
+  <h2>Technical Skills</h2>
+
+  <p class="skills-description">
+    My technical expertise, practical experience, and
+    networking technologies across ISP operations and
+    multi-vendor network environments.
+  </p>
+
+  <div class="skills-grid">
+
+    <!-- 01 Routing & Switching -->
+    <div class="skill-category skill-reveal">
+      <h3>01. Routing & Switching</h3>
+      <div class="skill-tags">
+        <span>MikroTik RouterOS</span>
+        <span>BGP</span>
+        <span>OSPF</span>
+        <span>VLAN</span>
+        <span>IP Addressing</span>
+        <span>Subnetting</span>
+        <span>Static Routing</span>
+        <span>LACP</span>
+        <span>L2 / L3 Switching</span>
+        <span>Route Filtering</span>
+      </div>
     </div>
-  </section>
+
+    <!-- 02 ISP Network Operations -->
+    <div class="skill-category skill-reveal">
+      <h3>02. ISP Network Operations</h3>
+      <div class="skill-tags">
+        <span>PPPoE Server</span>
+        <span>PPPoE User Management</span>
+        <span>IP Pool Management</span>
+        <span>NAT</span>
+        <span>Mangle</span>
+        <span>Firewall Filters</span>
+        <span>Bandwidth Management</span>
+        <span>Customer Connectivity</span>
+        <span>Network Troubleshooting</span>
+      </div>
+    </div>
+
+    <!-- 03 Network Infrastructure -->
+    <div class="skill-category skill-reveal">
+      <h3>03. Network Infrastructure</h3>
+      <div class="skill-tags">
+        <span>GPON / EPON</span>
+        <span>OLT Monitoring</span>
+        <span>OLT Troubleshooting</span>
+        <span>ONU Management</span>
+        <span>ONU Troubleshooting</span>
+        <span>Fiber Access Networks</span>
+        <span>NTTN Capacity Monitoring</span>
+      </div>
+    </div>
+
+    <!-- 04 Multi-Vendor Platforms -->
+    <div class="skill-category skill-reveal">
+      <h3>04. Multi-Vendor Platforms</h3>
+      <div class="skill-tags">
+        <span>MikroTik RouterOS</span>
+        <span>Juniper Junos</span>
+        <span>Juniper MX204 / QFX</span>
+        <span>Cisco Nexus / NX-OS</span>
+        <span>BDCOM</span>
+        <span>Huawei</span>
+        <span>Ciena</span>
+        <span>VSOL</span>
+        <span>C-Data</span>
+        <span>Syrotech</span>
+      </div>
+    </div>
+
+    <!-- 05 Monitoring & Management -->
+    <div class="skill-category skill-reveal">
+      <h3>05. Network Monitoring & Management</h3>
+      <div class="skill-tags">
+        <span>SNMP</span>
+        <span>Cacti Monitoring</span>
+        <span>Syslog</span>
+        <span>Log Server Management</span>
+        <span>Network Monitoring</span>
+        <span>Maxim ISP Billing</span>
+      </div>
+    </div>
+
+    <!-- 06 Currently Learning -->
+    <div class="skill-category skill-reveal">
+      <h3>06. Currently Learning</h3>
+      <div class="skill-tags">
+        <span>MPLS</span>
+        <span>VRF</span>
+        <span>Advanced BGP</span>
+        <span>Service Provider Routing</span>
+      </div>
+      <p class="learning-note">
+        Continuously expanding my knowledge through
+        practical labs and professional development.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
 
   <section id="experience">
     <h2>Professional Experience</h2>
@@ -702,6 +976,40 @@ document.addEventListener("DOMContentLoaded", function () {
   revealElements.forEach((element) => {
     element.classList.add("reveal-pending");
     observer.observe(element);
+  });
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const skillCards = document.querySelectorAll(".skill-reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    skillCards.forEach(card => {
+      card.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const skillObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        skillObserver.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  skillCards.forEach(card => {
+    skillObserver.observe(card);
   });
 
 });
