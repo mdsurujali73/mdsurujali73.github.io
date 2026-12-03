@@ -19,13 +19,68 @@
       line-height: 1.7;
     }
 
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #263247;
-    }
+   
+/* Sticky Navigation Bar */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  padding: 22px 6%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid #263247;
+
+  transition: all 0.3s ease;
+}
+
+/* Navigation links */
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+
+  margin-left: 22px;
+  font-size: 14px;
+  font-weight: 500;
+
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+
+  width: 0;
+  height: 2px;
+
+  bottom: -7px;
+  left: 0;
+
+  background: #38bdf8;
+
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
 
     .logo {
       color: #38bdf8;
@@ -1080,6 +1135,18 @@
     transform: none !important;
     opacity: 1 !important;
   }
+}
+
+/* Smooth navigation */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent headings from hiding behind navbar */
+
+section {
+  scroll-margin-top: 110px;
 }
 
   </style>
