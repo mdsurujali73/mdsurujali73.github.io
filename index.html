@@ -880,6 +880,208 @@
   }
 }
 
+/* ==============================
+   CERTIFICATIONS & TRAINING
+================================ */
+
+#certifications {
+  max-width: 1250px;
+  padding: 90px 6%;
+}
+
+#certifications h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #38bdf8;
+  margin-bottom: 50px;
+}
+
+.certification-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Cards */
+
+.certification-card {
+  background: linear-gradient(
+    145deg,
+    #142238,
+    #0f192b
+  );
+
+  border: 1px solid #263750;
+  border-radius: 14px;
+
+  padding: 30px;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  overflow: hidden;
+}
+
+/* Featured MTCNA */
+
+.cert-mtcna {
+  grid-column: 1 / -1;
+}
+
+/* Initial positions */
+
+.cert-mtcna {
+  opacity: 0;
+  transform: translateY(-70px);
+}
+
+.cert-ccna,
+.cert-jncia {
+  opacity: 0;
+  transform: translateX(-80px);
+}
+
+.cert-jncis,
+.cert-computer {
+  opacity: 0;
+  transform: translateX(80px);
+}
+
+/* Visible animation */
+
+.certification-card.show {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Hover */
+
+.certification-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: #38bdf8;
+
+  box-shadow:
+    0 15px 35px rgba(56, 189, 248, 0.13);
+}
+
+.certification-content {
+  transition: transform 0.35s ease;
+}
+
+.certification-card:hover .certification-content {
+  transform: scale(1.025);
+}
+
+.certification-card h3 {
+  color: #f8fafc;
+  font-size: 21px;
+  margin: 18px 0 12px;
+  transition: color 0.3s ease;
+}
+
+.certification-card:hover h3 {
+  color: #38bdf8;
+}
+
+.certification-card p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+/* Status labels */
+
+.cert-label {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.cert-label.achieved {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.10);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.cert-label.completed {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.cert-label.ongoing {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.10);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Status text */
+
+.cert-status {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #263750;
+}
+
+.cert-status strong {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  #certifications {
+    padding: 65px 6%;
+  }
+
+  #certifications h2 {
+    font-size: 29px;
+    margin-bottom: 35px;
+  }
+
+  .certification-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cert-mtcna {
+    grid-column: auto;
+  }
+
+  .certification-card {
+    padding: 23px 19px;
+  }
+
+  .certification-card h3 {
+    font-size: 19px;
+  }
+
+  .certification-card p {
+    font-size: 14px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-card,
+  .certification-content {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
   </style>
 </head>
 
@@ -1333,38 +1535,122 @@
 </section>
 
 
+
 <section id="certifications">
-    <h2>Certifications & Training</h2>
 
-    <div class="card">
+  <h2>Certifications & Training</h2>
+
+  <div class="certification-layout">
+
+    <!-- MTCNA - Featured -->
+    <div class="certification-card cert-mtcna">
+
+      <div class="certification-content">
+
+        <span class="cert-label achieved">
+          CERTIFICATION ACHIEVED
+        </span>
+
         <h3>MTCNA</h3>
+
         <p>MikroTik Certified Network Associate</p>
-        <p>Certification achieved</p>
+
+        <div class="cert-status">
+          <strong>Certification achieved</strong>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="card">
+
+    <!-- CCNA -->
+    <div class="certification-card cert-ccna">
+
+      <div class="certification-content">
+
+        <span class="cert-label completed">
+          COURSE COMPLETED
+        </span>
+
         <h3>CCNA 200-301</h3>
+
         <p>Cisco Certified Network Associate</p>
-        <p>Course completed</p>
+
+        <div class="cert-status">
+          <strong>Course completed</strong>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="card">
+
+    <!-- JNCIA -->
+    <div class="certification-card cert-jncia">
+
+      <div class="certification-content">
+
+        <span class="cert-label completed">
+          COURSE COMPLETED
+        </span>
+
         <h3>JNCIA-Junos</h3>
+
         <p>Juniper Networks Certified Associate, Junos</p>
-        <p>Course completed</p>
+
+        <div class="cert-status">
+          <strong>Course completed</strong>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="card">
+
+    <!-- JNCIS-SP -->
+    <div class="certification-card cert-jncis">
+
+      <div class="certification-content">
+
+        <span class="cert-label ongoing">
+          IN PROGRESS
+        </span>
+
         <h3>JNCIS-SP</h3>
+
         <p>Service Provider Routing and Switching, Specialist</p>
-        <p>Course in progress</p>
+
+        <div class="cert-status">
+          <strong>Course in progress</strong>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="card">
+
+    <!-- Computer Application -->
+    <div class="certification-card cert-computer">
+
+      <div class="certification-content">
+
+        <span class="cert-label completed">
+          COMPLETED
+        </span>
+
         <h3>Computer Application</h3>
+
         <p>6-month course completed</p>
+
+      </div>
+
     </div>
+
+  </div>
+
 </section>
+
 
 
   <section id="projects">
@@ -1395,29 +1681,7 @@
     </div>
   </section>
 
-  <section id="certifications">
-    <h2>Certifications & Training</h2>
 
-    <div class="card">
-      <h3>MTCNA</h3>
-      <p>MikroTik Certified Network Associate</p>
-    </div>
-
-    <div class="card">
-      <h3>JNCIA-Junos</h3>
-      <p>Juniper Networks Certified Associate — Junos</p>
-    </div>
-
-    <div class="card">
-      <h3>JNCIS-SP</h3>
-      <p>Service Provider Routing and Switching — Training</p>
-    </div>
-
-    <div class="card">
-      <h3>CCNA 200-301</h3>
-      <p>Networking course completed</p>
-    </div>
-  </section>
 
   <section id="contact">
     <h2>Contact Me</h2>
@@ -1555,6 +1819,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
   educationCards.forEach((card) => {
     educationObserver.observe(card);
+  });
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const certificationCards = document.querySelectorAll(
+    ".certification-card"
+  );
+
+  const certificationObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          observer.unobserve(entry.target);
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  certificationCards.forEach((card) => {
+    certificationObserver.observe(card);
   });
 
 });
