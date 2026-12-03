@@ -257,6 +257,86 @@
   }
 }
 
+/* About Me Animation */
+
+.about-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(56, 189, 248, 0.12);
+  border-color: #38bdf8;
+}
+
+.about-heading {
+  color: #38bdf8;
+  font-size: 21px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.about-card > p {
+  line-height: 1.9;
+  margin-bottom: 18px;
+  color: #cbd5e1;
+}
+
+.about-philosophy {
+  margin-top: 25px;
+  padding: 20px;
+  background: #17263c;
+  border-left: 4px solid #38bdf8;
+  border-radius: 7px;
+  transition: background 0.3s ease;
+}
+
+.about-philosophy:hover {
+  background: #1c304b;
+}
+
+.about-philosophy strong {
+  color: #38bdf8;
+  font-size: 17px;
+}
+
+.about-philosophy p {
+  color: #e2e8f0;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Slide-in from left */
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-80px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left,
+  .about-card,
+  .about-philosophy {
+    transition: none;
+  }
+
+  .reveal-left {
+    opacity: 1;
+    transform: none;
+  }
+}
+
   </style>
 </head>
 
@@ -332,22 +412,61 @@
 
 </div>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="card">
+ 
+<section id="about">
+  <h2>About Me</h2>
+
+  <div class="card about-card reveal-left">
+
+    <h3 class="about-heading">
+      A Curious Mind. A Dedicated Professional.
+      A Passion for Networking.
+    </h3>
+
+    <p>
+      I am a curious, dedicated, and self-motivated
+      individual with a genuine passion for technology
+      and continuous learning. I have always enjoyed
+      exploring how things work, solving technical
+      challenges, and discovering new technologies.
+      My strong interest in computer networking inspired
+      me to choose Network Engineering as my career path,
+      and I genuinely enjoy learning, working, and
+      growing in this field.
+    </p>
+
+    <p>
+      I consider myself a quick learner and a problem
+      solver who can adapt to new situations and work
+      effectively under pressure. I believe in taking
+      responsibility, staying committed to my work, and
+      maintaining honesty and professionalism in
+      everything I do. I enjoy facing challenges because
+      they give me opportunities to learn, improve, and
+      become better at what I do.
+    </p>
+
+    <p>
+      Beyond my professional interests, I enjoy watching
+      movies and travelling to new places during my free
+      time. I believe that personal growth is not only
+      about professional success but also about becoming
+      a better human being. My ambition is not simply to
+      become a wealthy or successful person, but to become
+      someone with a kind heart, strong values, and a
+      positive impact on the people around me.
+    </p>
+
+    <div class="about-philosophy">
+      <strong>My Philosophy</strong>
       <p>
-        I completed my B.Sc. in Computer Science and Engineering
-        from Northern University Bangladesh.
-
-        I currently work as an Engineer in Network Operations
-        at an Internet Service Provider in Bangladesh.
-
-        My professional interests include IP networking,
-        service provider networks, routing protocols,
-        network monitoring and troubleshooting.
+        Keep learning, stay humble, work with dedication,
+        and never stop growing.
       </p>
     </div>
-  </section>
+
+  </div>
+</section>
 
   <section id="skills">
     <h2>Technical Skills</h2>
@@ -542,6 +661,23 @@
   <footer>
     © 2026 Md. Suruj Ali | Network Engineer
   </footer>
+
+const revealElements = document.querySelectorAll('.reveal-left');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+revealElements.forEach((element) => {
+  observer.observe(element);
+});
 
 </body>
 </html>
